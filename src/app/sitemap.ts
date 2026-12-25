@@ -45,6 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/projects/", sources: ["src/app/projects/page.tsx", "src/data/projects.ts"] },
     { path: "/about/", sources: ["src/app/about/page.tsx"] },
     { path: "/contact/", sources: ["src/app/contact/page.tsx"] },
+    { path: "/careers/", sources: ["src/app/careers/page.tsx", "src/data/careers.ts"] },
     { path: "/mentorship/", sources: ["src/app/mentorship/page.tsx", "src/data/mentorship.ts"] },
   ];
 

@@ -12,7 +12,6 @@ const navLinks = [
   { name: "Services", href: "/services/" },
   { name: "Work", href: "/projects/" },
   { name: "How we work", href: "/how-we-work/" },
-  { name: "Mentorship", href: "/mentorship/" },
   { name: "About", href: "/about/" },
 ];
 

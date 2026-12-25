@@ -17,9 +17,22 @@ import { usePathname } from "next/navigation";
  *   transitions work normally again.
  * - prefers-reduced-motion, or no IntersectionObserver: nothing is hidden.
  * Re-runs on client-side navigation.
+ *
+ * It also sets `data-nav="client"` on <html> once the first-load entrance
+ * has played, which shortens the `.reveal` header entrance for every page
+ * reached by navigation (see globals.css). Set on a timer, not on the first
+ * route change: by the time a route-change effect runs, the new page has
+ * already painted with the long entrance.
  */
 export function ScrollReveal() {
   const pathname = usePathname();
+
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      document.documentElement.dataset.nav = "client";
+    }, 1400);
+    return () => window.clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

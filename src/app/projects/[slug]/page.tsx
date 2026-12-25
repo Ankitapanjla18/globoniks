@@ -10,6 +10,7 @@ import { services } from "@/data/services";
 import { offerForProject } from "@/data/offers";
 import { SITE_URL, breadcrumbSchema, pageMetadata, snippet } from "@/lib/site";
 import { ArrowLink, CtaPanel, PageHeader } from "@/components/ui/page";
+import { contactHref } from "@/lib/interests";
 
 type Props = { params: { slug: string } };
 
@@ -264,7 +265,7 @@ export default function ProjectDetail({ params }: Props) {
             title={`Want ${offer.want}`}
             accent={`${project.title}?`}
             body="What it takes from you, the complete steps, and what can be added — all on one page."
-            primary={{ href: `/contact/?about=${offer.slug}`, label: "Start a project" }}
+            primary={{ href: contactHref(offer.slug), label: "Start a project" }}
             secondary={{ href: `/build/${offer.slug}/`, label: "See what it takes" }}
           />
         ) : wl?.stage === "offered" ? (
@@ -272,7 +273,7 @@ export default function ProjectDetail({ params }: Props) {
             title="Want this running"
             accent="under your own name?"
             body="Your own instance, your name and your data, deployed and supported by the team that built it."
-            primary={{ href: "/contact/", label: "Ask about a white-label deployment" }}
+            primary={{ href: contactHref("white-label"), label: "Ask about a white-label deployment" }}
           />
         ) : (
           <CtaPanel

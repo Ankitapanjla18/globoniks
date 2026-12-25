@@ -7,7 +7,7 @@ import { CtaPanel, PageHeader } from "@/components/ui/page";
 export const metadata: Metadata = pageMetadata({
   title: "Tech mentorship — 1-on-1 engineering tracks",
   description:
-    "Mentor-led engineering tracks in full-stack web, mobile development and software architecture. 1-on-1 and remote, with the team behind Globoniks' live products.",
+    "Mentor-led engineering tracks in full-stack web, mobile development, and leadership and architecture. 1-on-1 and remote, with the team behind Globoniks' live products.",
   path: "/mentorship/",
 });
 
@@ -26,7 +26,7 @@ export default function MentorshipHub() {
           eyebrow="Mentorship · 1-on-1, remote"
           title="Write production code,"
           accent="under review."
-          lead="Mentor-led tracks in full-stack web, mobile development and software architecture. You build real things and have them reviewed by the team behind the live products on this site — not tutorials, not recorded videos."
+          lead="Mentor-led tracks in full-stack web, mobile development, and leadership and architecture. You build real things and have them reviewed by the team behind the live products on this site — not tutorials, not recorded videos."
         />
 
         <h2 className="sr-only">Mentorship tracks</h2>

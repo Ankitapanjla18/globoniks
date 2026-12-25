@@ -35,21 +35,6 @@ export function ServicesIndex() {
                 All services
                 <ArrowRight className="ml-1.5 h-4 w-4" />
               </Link>
-
-              <div className="mt-12 rounded-2xl border rule p-5">
-                <p className="eyebrow mb-2">Here to learn instead?</p>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  Mentor-led tracks in full-stack, mobile and architecture,
-                  mentored 1-on-1 by the team behind the work above.
-                </p>
-                <Link
-                  href="/mentorship/"
-                  className="mt-3 inline-flex items-center text-sm font-medium text-foreground transition-colors hover:text-violet-300"
-                >
-                  Mentorship tracks
-                  <ArrowRight className="ml-1.5 h-4 w-4" />
-                </Link>
-              </div>
             </div>
           </div>
 

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { BUSINESS } from "@/lib/site";
 import { readVisitSource } from "@/components/seo/VisitSource";
-import { ABOUT_TO_INTEREST } from "@/lib/interests";
+import { ABOUT_TO_INTEREST, INTERESTS } from "@/lib/interests";
 
 const WHATSAPP_DIGITS = BUSINESS.telephone.replace(/[^\d]/g, "");
 
@@ -14,18 +14,6 @@ const WHATSAPP_DIGITS = BUSINESS.telephone.replace(/[^\d]/g, "");
  * into the visitor's own email app (no backend yet -- NEEDS-INPUT 3.2);
  * WhatsApp is offered as a plain alternative, not a competing button.
  */
-
-const INTERESTS = [
-  "A two-week discovery sprint",
-  "An online shop like FuzzBall Factory",
-  "A marketplace or e-commerce platform",
-  "A SaaS / multi-tenant platform",
-  "An operations or compliance system",
-  "A mobile app",
-  "A white-label product (Schools, Jewellery)",
-  "Maintenance for an existing system",
-  "Not sure yet — just exploring",
-];
 
 function readForm(form: HTMLFormElement) {
   const data = new FormData(form);
@@ -50,8 +38,8 @@ export function ContactForm() {
   const [via, setVia] = useState("");
 
   /*
-   * `?about=<offer slug>` preselects the matching interest -- the "want a
-   * shop like this?" page links here with it. `utm_source` (set on links
+   * `?about=<slug>` preselects the matching interest -- offer pages,
+   * service pages and the white-label calls to action link here with it. `utm_source` (set on links
    * from our own products, see CREDITS-KIT.md) is appended to the message
    * as "Found us via", so enquiries from FuzzBall Factory and the other
    * sites are attributable before any analytics exists. Read after mount:
@@ -139,7 +127,7 @@ export function ContactForm() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
         <button
           type="submit"
-          className="inline-flex items-center justify-center rounded-full bg-violet-500 px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-violet-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="brand-cta inline-flex items-center justify-center px-7 py-3.5 text-base font-medium"
         >
           Send message
         </button>

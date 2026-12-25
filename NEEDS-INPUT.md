@@ -233,10 +233,14 @@ The site now names the entity as **Globoniks Technologies Private Limited**
 registration FAQ, and `legalName` in the Organization schema. Values live
 in `BUSINESS` in `src/lib/site.ts`. Need:
 
-- **CIN and date of incorporation.** Not published anywhere yet. A company is
-  required to show its name, CIN and registered office on its business
-  letters and website; send them and they go in the footer and the schema.
+- **Date of incorporation -- RESOLVED 2026-12-25:** 19 September 2026,
+  Registrar of Companies, Chandigarh. Shown on About and How-we-work.
+- **CIN.** Owner sending (2026-12-25). A company is required to show its
+  name, CIN and registered office on its business letters and website; it
+  goes in the footer and the schema. Its state code (PB or CH) also
+  confirms which state the registered office is in.
 - **Registered office address**, if it differs from the Sector 68 office.
+  If it is in Chandigarh, the company's new GSTIN will start 04, not 03.
 - **GSTIN -- check this one.** The published GSTIN (03CZQPA4795R1ZJ) was
   issued before incorporation and is built on an individual's PAN (fourth
   PAN character "P"). The company gets its own PAN and its own GST
@@ -429,6 +433,24 @@ tags to globoniks.com on the page. It gives attribution and no backlink, and
 the backlink is the whole value of the item. Wrap the name in a followed
 `<a href>` (no `nofollow`). Run the same check before ticking off the other
 five sites.
+
+### 2.1l Careers page -- details to confirm (added 2026-12-25)
+
+/careers/ lists a Social Media Manager (full-time, 2–3 years) and
+Internships, with "Apply by email" (same no-backend approach as the contact
+form). Roles live in `src/data/careers.ts`; delete one there to close it.
+Left out until confirmed, not guessed:
+
+- **Internship fields.** The page asks applicants to name their area. Say
+  which you want (development, design, social media/content?) and it gets
+  listed.
+- **Work mode** for each role: on-site at Sector 68, hybrid or remote.
+- **Stipend / salary range.** Google's job listings rank postings with pay
+  higher, and applicants filter on it.
+- **Internship length** and whether it can lead to a job offer.
+- **A closing date**, if any (`validThrough` in the JobPosting schema).
+- Social media manager: the page says it covers Globoniks "and the brands
+  we work with". Cut that if the role is Globoniks' own channels only.
 
 ### 2.2 Statistics removed — restore any you can source
 

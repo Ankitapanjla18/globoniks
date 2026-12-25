@@ -8,6 +8,7 @@ import { getProject } from "@/data/projects";
 import { WhiteLabelPill } from "@/components/cards/WhiteLabelPill";
 import { breadcrumbSchema, pageMetadata, SITE_URL } from "@/lib/site";
 import { CheckList, CtaPanel, PageHeader, SectionTitle } from "@/components/ui/page";
+import { contactHref } from "@/lib/interests";
 
 type Props = { params: { service: string } };
 
@@ -168,6 +169,7 @@ export default function ServiceDetail({ params }: Props) {
           title="Have a project"
           accent="like this?"
           body="Describe it in a few lines. It lands directly with Ankita, the founder, and you hear back within one working day."
+          primary={{ href: contactHref(service.slug), label: "Start a project" }}
           secondary={{ href: "/how-we-work/", label: "How we work" }}
         />
       </div>

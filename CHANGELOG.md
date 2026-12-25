@@ -1160,3 +1160,52 @@ data files and NEEDS-INPUT. Fixed:
 - Footer column headings h3 -> h2 (the apply page jumped h1 -> h3);
   sr-only context on repeated "Case study" / "Syllabus" / "Apply" links;
   two over-long meta descriptions trimmed.
+
+## Flow consistency pass (2026-12-25)
+
+Every route from "I'm interested" to the form now carries the context the
+visitor came with, and every index page ends in a next step.
+
+- **Interest preselected from every page that sells one thing.** Only the
+  FuzzBall offer page passed `?about=`; service pages and the white-label
+  calls to action sent visitors to a blank form. Service CTAs now pass the
+  service slug, and "Ask about white-label" / "Ask about a white-label
+  deployment" pass `white-label`. The option list and the slug map live
+  together in `src/lib/interests.ts` and are type-checked against each other.
+- **Phone action bar follows the page.** On service pages it now carries
+  `?about=` and names the service in the WhatsApp text, as offer pages did.
+  On mentorship pages it said "Start a project" and opened the client form;
+  it now says "Apply" and opens the application (with `?track=` on a track
+  page), matching the page's own buttons.
+- **Closing CTA on /services/ and /projects/.** Both ended with no next step
+  while every other page closes with one.
+- **Contact form submit button** uses `brand-cta` like every other primary
+  action (it was the only flat violet button left on the site). The
+  WhatsApp link beside it now prefills the same greeting as the phone bar.
+- **404 page** said "everything we offer is under services" without linking
+  to services; both destinations are now links.
+- **Mentorship naming:** the hub said "software architecture"; the track is
+  "Leadership & Architecture", as the apply page already said.
+- Roadmap "See the project" link given its trailing slash.
+
+## Incorporation date, smoother navigation, mentorship toned down, careers (2026-12-25)
+
+- **Incorporation:** 19 September 2026, Registrar of Companies, Chandigarh
+  (owner). `incorporatedOn` / `registrarOfCompanies` in `BUSINESS`; shown on
+  About and in How-we-work's "On the record" and registration FAQ. CIN to
+  follow (NEEDS-INPUT 2.0).
+- **Page-to-page feel.** The staggered header entrance (~1.1s) replayed on
+  every navigation while on-screen sections below appeared at once, so pages
+  filled in from the middle. After the first load it is now a 0.35s,
+  near-simultaneous settle (`html[data-nav="client"]`). Contact, Work and
+  Services started 32px higher than every other page on desktop; all inner
+  pages now share `pt-32 md:pt-40`, so headlines no longer jump.
+- **Mentorship no longer promoted** (owner): out of the primary nav, the
+  landing-page teaser (component deleted) and the services sidebar box;
+  dropped from the home, About and Organization descriptions; the footer
+  column became one "Mentorship" link under Company. The pages, sitemap
+  entries and llms.txt section stay.
+- **Careers page** at /careers/: Social Media Manager (full-time, 2–3 years)
+  and Internships, apply by email, JobPosting structured data, linked from
+  the footer and in the sitemap. Phone action bar hidden there. Unconfirmed
+  details (pay, work mode, internship fields) left out -- NEEDS-INPUT 2.1l.

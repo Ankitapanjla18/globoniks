@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { BUSINESS } from "@/lib/site";
-import { ABOUT_TO_INTEREST } from "@/lib/interests";
+import { ABOUT_TO_INTEREST, aboutForPath, contactHref } from "@/lib/interests";
 import { readVisitSource } from "@/components/seo/VisitSource";
 
 const WHATSAPP_DIGITS = BUSINESS.telephone.replace(/[^\d]/g, "");
@@ -17,8 +17,10 @@ const WHATSAPP_DIGITS = BUSINESS.telephone.replace(/[^\d]/g, "");
  * It slides in once the hero (and its own CTAs) has scrolled away, and out
  * again near the footer, so it never covers the page's own calls to action
  * or the footer's contact details. Not shown on /contact/ or the mentorship
- * application, which are the form already. On an offer page the form link
- * carries `?about=` and the WhatsApp text names the offer.
+ * application, which are the form already. On an offer or service page the
+ * form link carries `?about=` and the WhatsApp text names the offer. On
+ * mentorship pages the bar offers the application instead of a project --
+ * the same action the page's own buttons lead to.
  *
  * Hidden with `visibility` as well as a transform, so while off screen it is
  * out of the tab order and the accessibility tree.
@@ -53,15 +55,31 @@ export function MobileActionBar() {
     };
   }, [pathname]);
 
-  if (pathname.startsWith("/contact") || pathname.startsWith("/mentorship/apply")) return null;
+  // Not on the forms themselves, and not on careers, where "Start a
+  // project" is the wrong action for a job seeker.
+  if (
+    pathname.startsWith("/contact") ||
+    pathname.startsWith("/mentorship/apply") ||
+    pathname.startsWith("/careers")
+  )
+    return null;
 
-  const offer = pathname.match(/^\/build\/([^/]+)/)?.[1];
-  const interest = offer ? ABOUT_TO_INTEREST[offer] : undefined;
-  const formHref = offer ? `/contact/?about=${offer}` : "/contact/";
+  const mentorship = pathname.startsWith("/mentorship");
+  const track = mentorship ? pathname.match(/^\/mentorship\/([^/]+)/)?.[1] : undefined;
+  const about = aboutForPath(pathname);
+  const interest = about ? ABOUT_TO_INTEREST[about] : undefined;
+  const formHref = mentorship
+    ? track
+      ? `/mentorship/apply/?track=${track}`
+      : "/mentorship/apply/"
+    : contactHref(about);
+  const formLabel = mentorship ? "Apply" : "Start a project";
   const text = [
-    interest
-      ? `Hi Globoniks, I'm interested in ${interest.charAt(0).toLowerCase()}${interest.slice(1)}.`
-      : "Hi Globoniks, I'd like to talk about a project.",
+    mentorship
+      ? "Hi Globoniks, I'd like to ask about mentorship."
+      : interest
+        ? `Hi Globoniks, I'm interested in ${interest.charAt(0).toLowerCase()}${interest.slice(1)}.`
+        : "Hi Globoniks, I'd like to talk about a project.",
     via ? `(Found you via ${via}.)` : "",
   ]
     .filter(Boolean)
@@ -91,7 +109,7 @@ export function MobileActionBar() {
           href={formHref}
           className="brand-cta inline-flex flex-[1.35] items-center justify-center px-4 py-3 text-sm font-medium"
         >
-          Start a project
+          {formLabel}
           <ArrowRight className="ml-1.5 h-4 w-4" />
         </Link>
       </div>

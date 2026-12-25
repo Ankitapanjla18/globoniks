@@ -147,7 +147,7 @@ const FAQ = [
   },
   {
     q: "Are you certified or formally registered?",
-    a: `Yes. Globoniks is incorporated in India as ${BUSINESS.legalName}. Globoniks holds ${ISO.standard} ${ISO.system} certification from ${ISO.registrar}, certificate ${ISO.certNumber}, issued ${ISO.certifiedOnLabel} and valid to ${ISO.expiresOnLabel}; its validity can be checked with the registrar directly. The certified scope covers software and applications development, web development, digital marketing, and content and brand work. Globoniks is also GST-registered, GSTIN ${BUSINESS.gstin}.`,
+    a: `Yes. Globoniks is incorporated in India as ${BUSINESS.legalName}, registered with the ${BUSINESS.registrarOfCompanies} on ${BUSINESS.incorporatedOnLabel}. Globoniks holds ${ISO.standard} ${ISO.system} certification from ${ISO.registrar}, certificate ${ISO.certNumber}, issued ${ISO.certifiedOnLabel} and valid to ${ISO.expiresOnLabel}; its validity can be checked with the registrar directly. The certified scope covers software and applications development, web development, digital marketing, and content and brand work. Globoniks is also GST-registered, GSTIN ${BUSINESS.gstin}.`,
   },
   {
     q: "Can we visit?",
@@ -366,7 +366,7 @@ export default function HowWeWorkPage() {
                 <p className="eyebrow mb-5 !text-foreground">On the record</p>
                 <dl className="divide-y divide-[hsl(var(--hairline))] text-sm">
                   {[
-                    { k: "Legal entity", v: `${BUSINESS.legalName}, incorporated in India` },
+                    { k: "Legal entity", v: `${BUSINESS.legalName}, incorporated in India on ${BUSINESS.incorporatedOnLabel} (${BUSINESS.registrarOfCompanies})` },
                     { k: "Office", v: `${BUSINESS.streetAddress}, ${BUSINESS.localityOfficial} (${BUSINESS.locality}), ${BUSINESS.region} ${BUSINESS.postalCode}, India` },
                     { k: ISO.standard, v: `${ISO.system}, certificate ${ISO.certNumber}, ${ISO.registrar}, valid to ${ISO.expiresOnLabel}` },
                     { k: "GSTIN", v: BUSINESS.gstin },

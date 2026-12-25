@@ -2,7 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { ADDRESS_LINES, BUSINESS, ISO } from "@/lib/site";
 import { services } from "@/data/services";
-import { tracks } from "@/data/mentorship";
 
 /*
  * Footer: a closing statement, then the index. Link columns are generated
@@ -16,7 +15,11 @@ export function Footer() {
     { name: "About", href: "/about/" },
     { name: "How we work", href: "/how-we-work/" },
     { name: "Work", href: "/projects/" },
+    { name: "Careers", href: "/careers/" },
     { name: "Contact", href: "/contact/" },
+    // Kept low-key on purpose (owner, 2026-12-25): one footer link, not a
+    // nav item, landing section or footer column.
+    { name: "Mentorship", href: "/mentorship/" },
   ];
 
   return (
@@ -61,7 +64,7 @@ export function Footer() {
             </address>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
+          <div className="grid grid-cols-2 gap-8 lg:col-span-7">
             <div>
               <h2 className="eyebrow mb-5">Services</h2>
               <ul className="space-y-3">
@@ -72,23 +75,6 @@ export function Footer() {
                     </Link>
                   </li>
                 ))}
-              </ul>
-            </div>
-            <div>
-              <h2 className="eyebrow mb-5">Mentorship</h2>
-              <ul className="space-y-3">
-                {tracks.map((t) => (
-                  <li key={t.slug}>
-                    <Link href={`/mentorship/${t.slug}/`} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-                      {t.title}
-                    </Link>
-                  </li>
-                ))}
-                <li>
-                  <Link href="/mentorship/apply/" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-                    Apply
-                  </Link>
-                </li>
               </ul>
             </div>
             <div>

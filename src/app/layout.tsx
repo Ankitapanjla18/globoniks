@@ -15,7 +15,7 @@ import { SITE_URL, BUSINESS, organizationSchema, websiteSchema } from "@/lib/sit
 
 const HOME_TITLE = "Globoniks — custom software development company, Mohali";
 const HOME_DESCRIPTION =
-  "Software development company in Mohali, Punjab. Globoniks builds web applications, mobile apps and custom software for businesses, plus tech mentorship.";
+  "Software development company in Mohali, Punjab. Globoniks builds web applications, mobile apps and custom software for businesses.";
 
 /*
  * Type system (redesign, 2026-10-04). Three voices:

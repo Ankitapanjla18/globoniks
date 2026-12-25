@@ -4,6 +4,7 @@ import { ArrowRight, ExternalLink } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { WhiteLabelPill } from "@/components/cards/WhiteLabelPill";
 import { liveLabel, type Project } from "@/data/projects";
+import { contactHref } from "@/lib/interests";
 
 /**
  * A Globoniks-owned platform offered under a customer's name, as a
@@ -108,7 +109,7 @@ export function ProductRow({ project }: { project: Project }) {
           </a>
         )}
         <Link
-          href="/contact/"
+          href={wl.stage === "offered" ? contactHref("white-label") : "/contact/"}
           className="inline-flex items-center text-muted-foreground transition-colors hover:text-foreground"
         >
           {wl.stage === "offered" ? "Ask about white-label" : "Register interest"}

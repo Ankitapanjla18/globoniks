@@ -5,6 +5,7 @@ import { ProjectCard } from "@/components/cards/ProjectCard";
 import { ProductRow } from "@/components/cards/ProductRow";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { SITE_URL, pageMetadata, webPageSchema } from "@/lib/site";
+import { CtaPanel } from "@/components/ui/page";
 
 const PAGE = {
   title: "Our work — live products and case studies",
@@ -35,7 +36,7 @@ export default function ProjectsIndex() {
   const liveClient = clientProjects.filter((p) => p.liveUrl && !p.demo).length;
 
   return (
-    <div className="min-h-screen pb-24 pt-32">
+    <div className="min-h-screen pb-24 pt-32 md:pt-40">
       <StructuredData
         data={webPageSchema({
           type: "CollectionPage",
@@ -125,6 +126,13 @@ export default function ProjectsIndex() {
             </p>
           )}
         </section>
+
+        <CtaPanel
+          title="Have a project"
+          accent="like these?"
+          body="Describe it in a few lines. It lands directly with Ankita, the founder, and you hear back within one working day."
+          secondary={{ href: "/how-we-work/", label: "How we work" }}
+        />
       </div>
     </div>
   );

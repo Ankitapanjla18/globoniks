@@ -8,7 +8,7 @@ import { CtaPanel, PageHeader, SectionTitle } from "@/components/ui/page";
 const PAGE = {
   title: "About — a founder-led software studio in Mohali",
   description:
-    "Globoniks Technologies Private Limited is a founder-led software studio in Mohali, Punjab, founded in 2024: web, mobile and custom software, and mentorship.",
+    "Globoniks Technologies Private Limited is a founder-led software studio in Mohali, Punjab, founded in 2024: web, mobile and custom software.",
   path: "/about/",
 };
 
@@ -21,7 +21,8 @@ export const metadata: Metadata = pageMetadata(PAGE);
  * confirmed story: a deliberately small, founder-led studio. (Owner note
  * 2026-08-27: the earlier copy leaned too hard on the family angle; the
  * framing is now studio-first.)
- * 2026-10-02: incorporated as a private limited company; Kapila joins as
+ * Incorporated as a private limited company on 2026-09-19 (owner told us
+ * 2026-10-02); Kapila joins as
  * the second director. Photos and LinkedIn URLs still pending -- see
  * NEEDS-INPUT.md 1.2.
  */
@@ -54,7 +55,8 @@ export default function AboutPage() {
             <div className="space-y-5 text-base leading-[1.75] text-muted-foreground md:text-[17px]">
               <p>
                 Globoniks was founded in {BUSINESS.foundingYear} in Mohali,
-                Punjab, and is now incorporated as {BUSINESS.legalName}.
+                Punjab, and was incorporated as {BUSINESS.legalName} on{" "}
+                {BUSINESS.incorporatedOnLabel}.
                 The studio is deliberately small, with clear ownership:
                 Ankita runs every client relationship, Kapila runs
                 operations, and Saksham Panjla leads development.

@@ -7,7 +7,7 @@ import { capabilities } from "@/data/capabilities";
 import { getProject } from "@/data/projects";
 import { StructuredData } from "@/components/seo/StructuredData";
 import { SITE_URL, pageMetadata, webPageSchema } from "@/lib/site";
-import { PageHeader } from "@/components/ui/page";
+import { CtaPanel, PageHeader } from "@/components/ui/page";
 
 const PAGE = {
   title: "Software development services — web and mobile",
@@ -29,7 +29,7 @@ const icons: Record<string, React.ReactNode> = {
 
 export default function ServicesPage() {
   return (
-    <div className="min-h-screen pt-32 pb-24">
+    <div className="min-h-screen pb-24 pt-32 md:pt-40">
       <StructuredData
         data={webPageSchema({
           type: "CollectionPage",
@@ -153,7 +153,7 @@ export default function ServicesPage() {
                 </p>
                 {"projectSlug" in item && item.projectSlug && (
                   <Link
-                    href={`/projects/${item.projectSlug}`}
+                    href={`/projects/${item.projectSlug}/`}
                     className="mt-4 inline-flex items-center text-sm font-medium text-violet-400 transition-colors hover:text-violet-300"
                   >
                     See the project
@@ -164,6 +164,13 @@ export default function ServicesPage() {
             ))}
           </div>
         </section>
+
+        <CtaPanel
+          title="Not sure which"
+          accent="fits?"
+          body="Describe what you need in a few lines and we will tell you honestly which of these it is, or whether it is something else. Ankita replies within one working day."
+          secondary={{ href: "/how-we-work/", label: "How we work" }}
+        />
       </div>
     </div>
   );

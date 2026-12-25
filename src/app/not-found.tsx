@@ -9,8 +9,15 @@ export default function NotFound() {
         This page <span className="ink">doesn&apos;t exist.</span>
       </h1>
       <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
-        The link may be outdated. Everything we&apos;ve built lives on the work
-        page, and everything we offer is under services.
+        The link may be outdated. Everything we&apos;ve built lives on{" "}
+        <Link href="/projects/" className="text-violet-400 transition-colors hover:text-violet-300">
+          the work page
+        </Link>
+        , and everything we offer is under{" "}
+        <Link href="/services/" className="text-violet-400 transition-colors hover:text-violet-300">
+          services
+        </Link>
+        .
       </p>
       <div className="mt-10 flex flex-col gap-3 sm:flex-row">
         <Link href="/" className="brand-cta inline-flex items-center justify-center px-7 py-3.5 text-base font-medium">

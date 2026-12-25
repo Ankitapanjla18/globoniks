@@ -21,6 +21,9 @@ const PAGE = {
 
 export const metadata: Metadata = pageMetadata(PAGE);
 
+/** Same opening line the phone action bar prefills. */
+const WA_GREETING = "Hi Globoniks, I'd like to talk about a project.";
+
 /*
  * Calmer contact page (owner feedback 2026-08-30: the old one felt pushy).
  * One short form, one primary action, plain-language alternatives, no
@@ -35,7 +38,7 @@ export default function ContactPage() {
     "eyebrow mb-3";
 
   return (
-    <div className="min-h-screen pt-32 pb-24">
+    <div className="min-h-screen pb-24 pt-32 md:pt-40">
       <StructuredData
         data={webPageSchema({ type: "ContactPage", name: PAGE.title, ...PAGE })}
       />
@@ -68,7 +71,7 @@ export default function ContactPage() {
                 <ul className="space-y-2 text-foreground">
                   <li>
                     <a
-                      href={`https://wa.me/${waDigits}`}
+                      href={`https://wa.me/${waDigits}?text=${encodeURIComponent(WA_GREETING)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="transition-colors hover:text-violet-400"

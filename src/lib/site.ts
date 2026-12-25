@@ -64,11 +64,15 @@ export const BUSINESS = {
   /** The brand, used in running copy. */
   name: "Globoniks",
   /**
-   * The registered entity, name confirmed by the owner (2026-10-02). The
-   * CIN and incorporation date are not supplied yet -- see NEEDS-INPUT.md
-   * 2.0 -- so they are absent, not guessed.
+   * The registered entity, name confirmed by the owner (2026-10-02).
+   * Incorporated 19 September 2026 with the Registrar of Companies,
+   * Chandigarh (owner, 2026-12-25). The CIN is not supplied yet -- see
+   * NEEDS-INPUT.md 2.0 -- so it is absent, not guessed.
    */
   legalName: "Globoniks Technologies Private Limited",
+  incorporatedOn: "2026-09-19",
+  incorporatedOnLabel: "19 September 2026",
+  registrarOfCompanies: "Registrar of Companies, Chandigarh",
   /**
    * "globonics" is a common misspelling of the brand. It is declared here as a
    * schema.org alternateName, which is the supported way to associate a
@@ -128,7 +132,7 @@ export const ISO = {
 
 /**
  * The team. Names supplied by the owner (2026-08-27); Kapila added as the
- * second director on incorporation (2026-10-02), with operations as the
+ * second director on incorporation (owner note 2026-10-02), with operations as the
  * remit at the owner's "operations, or whatever feels right". Photos and
  * LinkedIn URLs are still pending -- see NEEDS-INPUT.md 1.2 -- so those
  * fields are simply absent until supplied.
@@ -178,7 +182,7 @@ export function organizationSchema() {
     legalName: BUSINESS.legalName,
     alternateName: BUSINESS.alternateNames,
     description:
-      "Software development company in Mohali, Punjab, building web applications, mobile apps, marketplaces, SaaS platforms and business systems, with a tech mentorship programme.",
+      "Software development company in Mohali, Punjab, building web applications, mobile apps, marketplaces, SaaS platforms and business systems.",
     url: SITE_URL,
     logo: `${SITE_URL}/logo.png`,
     image: `${SITE_URL}/og-card.png`,
