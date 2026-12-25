@@ -38,7 +38,7 @@ export function Footer() {
               <span className="font-heading text-[1.65rem] leading-none tracking-tight">Globoniks</span>
             </Link>
             <p className="mt-6 max-w-sm font-heading text-3xl leading-[1.05] tracking-tight text-foreground">
-              Software you can open, <span className="ink">not slides you have to trust.</span>
+              Software built well, <span className="ink">and looked after.</span>
             </p>
             <ul className="mt-8 space-y-1 text-sm text-muted-foreground">
               <li>

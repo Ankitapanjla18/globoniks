@@ -62,7 +62,7 @@ export default function ProjectsIndex() {
           </h1>
           <p className="text-xl leading-relaxed text-muted-foreground">
             Systems we built for clients and a brand of our own — most of
-            them live for you to open and judge — plus platforms offered
+            them live for you to open — plus platforms offered
             under your name.
           </p>
         </div>

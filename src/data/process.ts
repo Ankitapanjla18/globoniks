@@ -16,7 +16,7 @@ export const STAGES: Stage[] = [
   {
     name: "First conversation",
     when: "Free · 30 minutes",
-    body: "You describe what you are building and where it stands; we ask the questions that decide the shape of the work. No proposal theatre — you leave knowing whether we are the right fit and what the next step costs.",
+    body: "You describe what you are building and where it stands; we ask the questions that decide the shape of the work. You leave knowing whether we are the right fit and what the next step costs.",
     receive: ["A straight answer on fit", "A recommended next step and its fixed price"],
   },
   {

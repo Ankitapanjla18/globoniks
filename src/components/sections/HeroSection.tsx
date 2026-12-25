@@ -39,7 +39,7 @@ export function HeroSection() {
               className="reveal-lcp font-heading text-[2.9rem] leading-[0.98] tracking-tight text-foreground sm:text-6xl md:text-7xl lg:text-[5.4rem]"
               style={{ "--i": 1 } as React.CSSProperties}
             >
-              We build what others <span className="ink">only pitch.</span>
+              We build software <span className="ink">that runs businesses.</span>
             </h1>
 
             <p
@@ -140,8 +140,7 @@ export function HeroSection() {
               )}
 
               <p className="mt-4 border-t rule pt-4 font-mono text-[11px] leading-relaxed text-muted-foreground">
-                Every link opens the real product. Judge the work before you
-                talk to us.
+                Every link opens the real product.
               </p>
             </div>
           </aside>

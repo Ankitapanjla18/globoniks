@@ -193,7 +193,7 @@ export default function HowWeWorkPage() {
           <div className="lg:col-span-7" style={{ "--i": 0 } as React.CSSProperties}>
             <p className="eyebrow mb-7">How we work · India and abroad</p>
             <h1 className="reveal-lcp font-heading text-[2.9rem] leading-[0.98] tracking-tight text-foreground sm:text-6xl md:text-7xl">
-              Small studio. Direct access. <span className="ink">Nothing you have to take on trust.</span>
+              Small studio. Direct access. <span className="ink">Clear terms.</span>
             </h1>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl">
               {BUSINESS.name} is founder-led: Ankita runs every client

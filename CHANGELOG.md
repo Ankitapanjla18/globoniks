@@ -1209,3 +1209,22 @@ visitor came with, and every index page ends in a next step.
   and Internships, apply by email, JobPosting structured data, linked from
   the footer and in the sitemap. Phone action bar hidden there. Unconfirmed
   details (pay, work mode, internship fields) left out -- NEEDS-INPUT 2.1l.
+
+## Calmer starfield and a quieter voice (2026-12-25)
+
+- **Starfield clutter.** Stars near the cursor or finger were moved toward
+  it every frame with nothing pulling them back, so a resting pointer
+  gathered them into one bright knot of lines. Stars now lean toward the
+  pointer by a capped, eased offset (max 14px) from an anchor that keeps
+  drifting, so they cannot cluster. Field thinned: desktop 150–280 stars
+  (was 200–500), phones 90–140 (was 110–190), links 100px (was 110).
+- **Voice: confident, not proving.** Owner: "Five services, each with
+  proof" read as pushing to prove ourselves. Rewritten across the site:
+  hero "We build software that runs businesses." (was "We build what
+  others only pitch."); "Five things we build."; "Seen in" for the project
+  list (was "Proof"); services lead without "No capability slides, no
+  hypotheticals"; service pages "What you walk away with." and "Related
+  work / Where we've built this."; How-we-work "Small studio. Direct
+  access. Clear terms."; footer "Software built well, and looked after.";
+  "open and judge" -> "open"; "No proposal theatre" removed. Retired lines
+  and the tone note recorded in CLAUDE-PROJECT-CONTEXT.md section 3.

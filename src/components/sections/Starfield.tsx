@@ -44,8 +44,15 @@ import { useEffect, useRef } from "react";
 const RIPPLE_EVENT = "globoniks:ripple";
 
 type Star = {
+  /** Drawn position: the anchor plus the pointer lean. */
   x: number;
   y: number;
+  /** Anchor: drifts, parallaxes and wraps. */
+  bx: number;
+  by: number;
+  /** Lean toward the pointer, eased; never more than LEAN_MAX. */
+  ox: number;
+  oy: number;
   vx: number;
   vy: number;
   r: number;
@@ -127,7 +134,12 @@ export function Starfield() {
 
     // Link distances. LINK is the longest line ever drawn; NEAR_R is the
     // radius in which links brighten and stars lean toward the pointer.
-    const LINK = 110;
+    const LINK = 100;
+    // Stars lean toward the pointer by an offset from their anchor, capped
+    // and eased back when it leaves. They used to be moved toward it for
+    // real every frame, with nothing pulling them back, so a resting cursor
+    // gathered every star in reach into one bright knot of lines.
+    const LEAN_MAX = 14;
     const NEAR_R = touch ? 200 : 240;
     const CELL = LINK;
 
@@ -163,12 +175,18 @@ export function Starfield() {
         : touch
           ? lowEnd
             ? Math.min(110, Math.max(70, Math.floor(area / 3600)))
-            : Math.min(190, Math.max(110, Math.floor(area / 2600)))
-          : Math.min(500, Math.max(200, Math.floor(area / 2800)));
+            : Math.min(140, Math.max(90, Math.floor(area / 3400)))
+          : Math.min(280, Math.max(150, Math.floor(area / 5200)));
       for (let i = 0; i < n; i++) {
+        const x = Math.random() * w;
+        const y = Math.random() * h;
         stars.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
+          x,
+          y,
+          bx: x,
+          by: y,
+          ox: 0,
+          oy: 0,
           vx: (Math.random() - 0.5) * 0.12,
           vy: -0.03 - Math.random() * 0.1,
           r: 0.7 + Math.random() * 1.5,
@@ -195,8 +213,8 @@ export function Starfield() {
         s.vy = s.vy * 0.985 - 0.0002;
         if (wave >= 0) {
           // push stars the wavefront is passing through, outward from the origin
-          const dx = s.x - ripple.x;
-          const dy2 = s.y - ripple.y;
+          const dx = s.bx - ripple.x;
+          const dy2 = s.by - ripple.y;
           const d = Math.hypot(dx, dy2) || 1;
           const gap = Math.abs(d - wave);
           if (gap < 70) {
@@ -205,22 +223,30 @@ export function Starfield() {
             s.vy += (dy2 / d) * k;
           }
         }
-        s.x += s.vx;
-        s.y += s.vy;
-        if (dy) s.y -= dy * (0.05 + s.r * 0.06);
+        s.bx += s.vx;
+        s.by += s.vy;
+        if (dy) s.by -= dy * (0.05 + s.r * 0.06);
+        if (s.bx < -10) s.bx = w + 10;
+        else if (s.bx > w + 10) s.bx = -10;
+        if (s.by < -10) s.by = h + 10;
+        else if (s.by > h + 10) s.by = -10;
+        let tx = 0;
+        let ty = 0;
         if (near) {
-          const dx = pointer.x - s.x;
-          const dy2 = pointer.y - s.y;
-          if (dx * dx + dy2 * dy2 < NEAR_R * NEAR_R) {
-            const k = 0.005 * pointer.presence;
-            s.x += dx * k;
-            s.y += dy2 * k;
+          const dx = pointer.x - s.bx;
+          const dy2 = pointer.y - s.by;
+          const d2 = dx * dx + dy2 * dy2;
+          if (d2 < NEAR_R * NEAR_R) {
+            const d = Math.sqrt(d2) || 1;
+            const lean = Math.min(d, LEAN_MAX) * (1 - d / NEAR_R) * pointer.presence;
+            tx = (dx / d) * lean;
+            ty = (dy2 / d) * lean;
           }
         }
-        if (s.x < -10) s.x = w + 10;
-        else if (s.x > w + 10) s.x = -10;
-        if (s.y < -10) s.y = h + 10;
-        else if (s.y > h + 10) s.y = -10;
+        s.ox += (tx - s.ox) * 0.12;
+        s.oy += (ty - s.oy) * 0.12;
+        s.x = s.bx + s.ox;
+        s.y = s.by + s.oy;
       }
 
       if (!isStatic && t > shoot.next && t - shoot.start > SHOOT_MS) {
@@ -505,7 +531,10 @@ export function Starfield() {
         const oldH = h;
         applySize(nw, nh);
         if (widthChanged) seed();
-        else if (oldH > 0) for (const s of stars) s.y = (s.y / oldH) * nh;
+        else if (oldH > 0) for (const s of stars) {
+          s.by = (s.by / oldH) * nh;
+          s.y = s.by + s.oy;
+        }
         draw(performance.now());
         ensureLoop();
       }, 150);

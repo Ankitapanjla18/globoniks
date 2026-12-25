@@ -16,7 +16,7 @@ export function ProcessStrip() {
           <div className="max-w-2xl">
             <p className="eyebrow mb-5">How a project runs</p>
             <h2 id="process-heading" className="font-heading text-4xl leading-[1.02] tracking-tight text-foreground md:text-5xl">
-              Five stages. <span className="ink">No proposal theatre.</span>
+              Five stages, <span className="ink">start to handover.</span>
             </h2>
           </div>
           <Link
