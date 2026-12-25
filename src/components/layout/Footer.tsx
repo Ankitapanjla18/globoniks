@@ -115,6 +115,37 @@ export function Footer() {
               pages need real legal copy, not boilerplate. See NEEDS-INPUT.md. */}
         </div>
       </div>
+
+      {/* Closing wordmark (2026-12-25): the brand set full-width in the
+          display serif, violet fading into the black, its baseline set just
+          below the bottom edge so the letters run off the page. An SVG with
+          `textLength` so the word spans the width exactly at every screen
+          size without measuring fonts. Decorative: the brand name is
+          already in the footer as text. */}
+      <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <svg viewBox="0 0 1000 196" className="block w-full" preserveAspectRatio="xMidYMax meet">
+            <defs>
+              <linearGradient id="footer-wordmark-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="rgb(167 139 250)" stopOpacity="0.8" />
+                <stop offset="60%" stopColor="rgb(139 92 246)" stopOpacity="0.32" />
+                <stop offset="100%" stopColor="rgb(139 92 246)" stopOpacity="0.04" />
+              </linearGradient>
+            </defs>
+            <text
+              x="500"
+              y="205"
+              textAnchor="middle"
+              textLength="996"
+              lengthAdjust="spacing"
+              fill="url(#footer-wordmark-fill)"
+              style={{ fontFamily: "var(--font-display)", fontSize: 262, letterSpacing: "-0.02em" }}
+            >
+              Globoniks
+            </text>
+          </svg>
+        </div>
+      </div>
     </footer>
   );
 }
