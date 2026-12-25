@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BUSINESS } from "@/lib/site";
+import { readVisitSource } from "@/components/seo/VisitSource";
+import { ABOUT_TO_INTEREST, INTERESTS } from "@/lib/interests";
 
 const WHATSAPP_DIGITS = BUSINESS.telephone.replace(/[^\d]/g, "");
 
@@ -13,29 +15,46 @@ const WHATSAPP_DIGITS = BUSINESS.telephone.replace(/[^\d]/g, "");
  * WhatsApp is offered as a plain alternative, not a competing button.
  */
 
-const INTERESTS = [
-  "A two-week discovery sprint",
-  "A marketplace or e-commerce platform",
-  "A SaaS / multi-tenant platform",
-  "An operations or compliance system",
-  "A mobile app",
-  "A white-label product (Schools, Jewellery)",
-  "Maintenance for an existing system",
-  "Not sure yet — just exploring",
-];
-
 function readForm(form: HTMLFormElement) {
   const data = new FormData(form);
   const get = (k: string) => String(data.get(k) ?? "").trim();
-  return { name: get("name"), email: get("email"), interest: get("interest"), message: get("message") };
+  return { name: get("name"), email: get("email"), interest: get("interest"), message: get("message"), via: get("via") };
 }
 
 function compose(v: ReturnType<typeof readForm>) {
-  return [`Name: ${v.name}`, `Email: ${v.email}`, `Looking for: ${v.interest}`, "", v.message].join("\n");
+  return [
+    `Name: ${v.name}`,
+    `Email: ${v.email}`,
+    `Looking for: ${v.interest}`,
+    ...(v.via ? [`Found us via: ${v.via}`] : []),
+    "",
+    v.message,
+  ].join("\n");
 }
 
 export function ContactForm() {
   const [handedOff, setHandedOff] = useState<"email" | "whatsapp" | null>(null);
+  const [interest, setInterest] = useState("");
+  const [via, setVia] = useState("");
+
+  /*
+   * `?about=<slug>` preselects the matching interest -- offer pages,
+   * service pages and the white-label calls to action link here with it. `utm_source` (set on links
+   * from our own products, see CREDITS-KIT.md) is appended to the message
+   * as "Found us via", so enquiries from FuzzBall Factory and the other
+   * sites are attributable before any analytics exists. Read after mount:
+   * the site is a static export, so no server sees the query string.
+   */
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const preset = ABOUT_TO_INTEREST[q.get("about") ?? ""];
+    if (preset) setInterest(preset);
+    // Captured on landing by <VisitSource /> in the root layout, so a
+    // visitor who arrives on /build/online-shop/ and clicks through to
+    // here still carries it.
+    const source = q.get("utm_source") ?? readVisitSource();
+    if (source) setVia(source.slice(0, 60));
+  }, []);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -76,13 +95,22 @@ export function ContactForm() {
 
       <div>
         <label htmlFor="interest" className={lbl}>What are you looking for?</label>
-        <select required id="interest" name="interest" defaultValue="" className={field}>
+        <select
+          required
+          id="interest"
+          name="interest"
+          value={interest}
+          onChange={(e) => setInterest(e.target.value)}
+          className={field}
+        >
           <option value="" disabled>Choose one</option>
           {INTERESTS.map((i) => (
             <option key={i} value={i}>{i}</option>
           ))}
         </select>
       </div>
+
+      {via && <input type="hidden" name="via" value={via} />}
 
       <div>
         <label htmlFor="message" className={lbl}>A few lines about it</label>
@@ -99,7 +127,7 @@ export function ContactForm() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
         <button
           type="submit"
-          className="inline-flex items-center justify-center rounded-full bg-violet-500 px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-violet-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="brand-cta inline-flex items-center justify-center px-7 py-3.5 text-base font-medium"
         >
           Send message
         </button>
