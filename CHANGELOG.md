@@ -1286,3 +1286,16 @@ visitor came with, and every index page ends in a next step.
   partner companies, 2,300+ placements -- attributed to EduMapping in the
   case-study outcome. Placement count to confirm (NEEDS-INPUT 1.4a).
 - **TricityMatch corrected** (owner): 250+ registered members, not 200+.
+
+## Numbers on project cards (2026-12-26)
+
+- New `stats` field on projects and a shared ProjectStats row: up to two
+  figures per card, dated, with the source named where they are the
+  client's own claims. Shown on the work-page cards and the homepage
+  "Selected work" tiles. Homekrafted 5,000+ orders / 110 vendors;
+  TricityMatch 250+ registered members; EduMapping 12,500+ active students
+  / 2,300+ placements & internships ("EduMapping's published figures");
+  FuzzBall Factory 200+ orders.
+- **EduMapping placements clarified** (owner): the published 2,300+
+  includes internships. Case study now says 2,000+ placements and 300+
+  internships.

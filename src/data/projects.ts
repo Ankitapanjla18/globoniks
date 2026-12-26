@@ -59,6 +59,14 @@ export type Project = {
    *  background (the brand carousel's white chips), when `src` was
    *  recoloured for the dark theme. */
   logo?: { src: string; alt: string; mark?: string; onLight?: string };
+  /**
+   * Traction figures shown on cards (owner, 2026-12-26). Only numbers the
+   * owner supplied or the client publishes, each set dated; `source` names
+   * whose figures they are when they are the client's own claims. The
+   * case-study outcome carries the same figures in prose -- keep the two in
+   * step when a number changes.
+   */
+  stats?: { items: { value: string; label: string }[]; asOf: string; source?: string };
   /** Longer opening paragraph for the case-study page. */
   overview?: string;
   /** Case-study body. Omitted sections are not rendered at all. */
@@ -95,6 +103,13 @@ export const projects: Project[] = [
     stackVerified: true,
     liveUrl: "https://homekrafted.in",
     logo: { src: "/logos/homekrafted.svg", alt: "Homekrafted logo" },
+    stats: {
+      items: [
+        { value: "5,000+", label: "Orders served" },
+        { value: "110", label: "Vendors joined" },
+      ],
+      asOf: "December 2026",
+    },
     overview:
       "Homekrafted brings independent home kitchens and makers onto a single storefront. Vendors keep their own identity and location on the platform, while customers browse by category or occasion, order gift hampers, subscribe to meal plans, or place corporate and bulk orders.",
     challenge: [
@@ -119,6 +134,10 @@ export const projects: Project[] = [
     stackVerified: true,
     liveUrl: "https://tricitymatch.com",
     logo: { src: "/logos/tricitymatch.svg", alt: "TricityMatch logo" },
+    stats: {
+      items: [{ value: "250+", label: "Registered members" }],
+      asOf: "December 2026",
+    },
     overview:
       "TricityMatch is a regional matrimonial platform focused on the Chandigarh, Mohali and Panchkula area. Its distinguishing feature is verification: a profile earns its verified badge only after a photo check reviewed by a person, never automatically. A companion mobile app is in final testing ahead of launch.",
     challenge:
@@ -145,6 +164,15 @@ export const projects: Project[] = [
     stackVerified: false,
     liveUrl: "https://edumapping.com",
     logo: { src: "/logos/edumapping.svg", alt: "EduMapping logo" },
+    // 2,300+ = 2,000+ placements + 300+ internships (owner, 2026-12-26).
+    stats: {
+      items: [
+        { value: "12,500+", label: "Active students" },
+        { value: "2,300+", label: "Placements & internships" },
+      ],
+      asOf: "December 2026",
+      source: "EduMapping's published figures",
+    },
     overview:
       "EduMapping connects students with employers through their institution. It handles job posting, candidate matching, interview scheduling and placement reporting in one system, so a placement cell can run a hiring cycle without spreadsheets.",
     challenge:
@@ -155,10 +183,10 @@ export const projects: Project[] = [
     ],
     // Figures as published on edumapping.com itself (read from its bundle,
     // 2026-12-26), attributed to the client rather than stated as ours. Its
-    // own tabs disagree slightly (college tab: 2,000+ placements; headline:
-    // 2,300+) -- NEEDS-INPUT 1.4a. Headline figures used.
+    // headline 2,300+ "placements" includes internships (owner, 2026-12-26):
+    // 2,000+ placements and 300+ internships, as its own tabs show.
     outcome:
-      "EduMapping is live at edumapping.com with a public demo, serving educational institutions with placement management and recruiter access. By EduMapping's own published figures (December 2026), it reaches more than 12,500 active students across 100+ partner institutions, works with 50+ partner companies, and has made more than 2,300 placements.",
+      "EduMapping is live at edumapping.com with a public demo, serving educational institutions with placement management and recruiter access. By EduMapping's own published figures (December 2026), it reaches more than 12,500 active students across 100+ partner institutions, works with 50+ partner companies, and has made more than 2,000 placements and 300 internships.",
   },
   {
     slug: "tricity-life-insurance",
@@ -204,6 +232,10 @@ export const projects: Project[] = [
       src: "/logos/fuzzball-factory.png",
       alt: "FuzzBall Factory logo",
       onLight: "/logos/fuzzball-factory-light.png",
+    },
+    stats: {
+      items: [{ value: "200+", label: "Orders delivered" }],
+      asOf: "December 2026",
     },
     overview:
       "FuzzBall Factory is Globoniks' own handmade-crochet brand — whale keychains, plushies, bouquets, wearables and home pieces, made by a single maker in India — and the studio built and runs its shop. The site is the whole business: a catalogue split into ready-to-ship and made-to-order pieces, a work-order flow for custom commissions, shipping across India and worldwide, and order tracking by order number.",

@@ -94,8 +94,9 @@ app) on 2026-12-26:
 - "Schools" tab: 5,000+ school students, 100+ training programs, 300+
   internships.
 
-The case-study outcome uses the first four headline figures, attributed
-("By EduMapping's own published figures"). **Check with the client:** the
+**RESOLVED 2026-12-26 (owner): the 2,300 includes internships.** The
+case study says "more than 2,000 placements and 300 internships"; the card
+shows "2,300+ placements & internships". Original question, for the record: the
 students add up (7,500 + 5,000) but placements do not -- 2,300 headline
 vs 2,000 on the colleges tab (2,000 + 300 internships = 2,300, which
 would mean internships are counted as placements). If so, say "2,000+

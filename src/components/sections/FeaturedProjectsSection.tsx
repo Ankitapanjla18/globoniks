@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { liveSites } from "@/data/projects";
+import { ProjectStats } from "@/components/cards/ProjectStats";
 
 /*
  * Featured work: one lead case study at full width, two beside it. Leads
@@ -57,6 +58,7 @@ function Tile({ project, lead = false }: { project: (typeof featured)[number]; l
         <p className={`mt-4 leading-relaxed text-muted-foreground ${lead ? "max-w-2xl text-base md:text-lg" : "text-sm md:text-[15px]"}`}>
           {project.summary}
         </p>
+        <ProjectStats project={project} size={lead ? "lg" : "sm"} />
         <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
           <span className="inline-flex items-center font-medium text-foreground transition-colors group-hover:text-violet-300">
             Case study<span className="sr-only">: {project.title}</span>

@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { clientLabel, type Project } from "@/data/projects";
 import { WhiteLabelPill } from "@/components/cards/WhiteLabelPill";
+import { ProjectStats } from "@/components/cards/ProjectStats";
 
 /**
  * Cards lead with the product's own brand mark where one exists (owner
@@ -56,6 +57,8 @@ export function ProjectCard({ project }: { project: Project }) {
         {client && <p className="relative mt-2 text-sm text-muted-foreground">{client}</p>}
 
         <p className="relative mt-4 flex-grow text-sm leading-relaxed text-muted-foreground">{summary}</p>
+
+        <ProjectStats project={project} />
 
         <div className="relative mt-7 flex items-center justify-between gap-4 border-t rule pt-4">
           <span className="inline-flex items-center text-sm font-medium text-foreground">
