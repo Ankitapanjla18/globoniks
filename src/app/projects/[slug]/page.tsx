@@ -153,7 +153,7 @@ export default function ProjectDetail({ params }: Props) {
               >
                 <p className="eyebrow-accent mb-4">{whiteLabelLabel(wl.stage)}</p>
                 <h2 id="white-label" className="font-heading text-3xl leading-[1.05] tracking-tight text-foreground">
-                  {wl.stage === "offered" ? "Available" : "Planned"} as a white-label platform{" "}
+                  {wl.stage === "offered" ? "Ready to run under your brand," : "Planned to run under your brand,"}{" "}
                   <span className="ink">for {wl.audience}.</span>
                 </h2>
                 <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">{wl.pitch}</p>
@@ -273,7 +273,7 @@ export default function ProjectDetail({ params }: Props) {
             title="Want this running"
             accent="under your own name?"
             body="Your own instance, your name and your data, deployed and supported by the team that built it."
-            primary={{ href: contactHref("white-label"), label: "Ask about a white-label deployment" }}
+            primary={{ href: contactHref("white-label"), label: "Launch it under your brand" }}
           />
         ) : (
           <CtaPanel

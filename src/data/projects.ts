@@ -55,8 +55,10 @@ export type Project = {
   demo?: true;
   /** The product's own brand mark, served from public/logos/. `mark` is an
    *  optional square-only variant for small tiles (rows), where a wide
-   *  wordmark would be illegible. */
-  logo?: { src: string; alt: string; mark?: string };
+   *  wordmark would be illegible. `onLight` is a variant for a light
+   *  background (the brand carousel's white chips), when `src` was
+   *  recoloured for the dark theme. */
+  logo?: { src: string; alt: string; mark?: string; onLight?: string };
   /** Longer opening paragraph for the case-study page. */
   overview?: string;
   /** Case-study body. Omitted sections are not rendered at all. */
@@ -103,8 +105,10 @@ export const projects: Project[] = [
       "Homekrafted is a multi-vendor marketplace where each home kitchen and maker keeps its own name, location and catalogue. Customers browse by category or occasion, order gift hampers packed and priced by a single kitchen, subscribe to daily meal plans, or place corporate and bulk orders quoted by a person. A location picker keeps the food catalogue honest: it only shows food that can actually reach the customer, while gifts ship anywhere in India.",
       "The storefront is server-rendered and incrementally regenerated — category and product pages arrive as static HTML for search engines and stay fast under load while vendors update their listings. Ordering also runs over WhatsApp, where much of the customer base already is, and a companion mobile app is in final testing ahead of launch.",
     ],
+    // Figures from the owner, 2026-12-26, published with the client's
+    // consent: 110 Homekrafters (vendors) joined, 5000+ orders served. Dated so they stay honest -- NEEDS-INPUT 1.4.
     outcome:
-      "Homekrafted is live at homekrafted.in and taking orders across Chandigarh, Mohali, Panchkula and Zirakpur, with independent vendors selling under their own names, gift shipping nationwide, and the mobile app nearing launch.",
+      "Homekrafted is live at homekrafted.in and taking orders across Chandigarh, Mohali, Panchkula and Zirakpur. As of December 2026, 110 home kitchens and makers have joined as vendors, selling under their own names, and the platform has served more than 5,000 orders — with gift shipping nationwide and the mobile app nearing launch.",
   },
   {
     slug: "tricitymatch",
@@ -116,7 +120,7 @@ export const projects: Project[] = [
     liveUrl: "https://tricitymatch.com",
     logo: { src: "/logos/tricitymatch.svg", alt: "TricityMatch logo" },
     overview:
-      "TricityMatch is a regional matrimonial platform focused on the Chandigarh, Mohali and Panchkula area. Its distinguishing feature is verification: profiles are photo-verified and reviewed by a person rather than published automatically. A companion mobile app is in final testing ahead of launch.",
+      "TricityMatch is a regional matrimonial platform focused on the Chandigarh, Mohali and Panchkula area. Its distinguishing feature is verification: a profile earns its verified badge only after a photo check reviewed by a person, never automatically. A companion mobile app is in final testing ahead of launch.",
     challenge:
       "Matrimonial platforms have a trust problem: unverified profiles, recycled photos, and members who may not be who they claim. For families in the Tricity, the national platforms add a second problem — matches scattered across the country, when what many families actually want is someone close enough to meet this week.",
     approach: [
@@ -124,7 +128,13 @@ export const projects: Project[] = [
       "Privacy is engineered in rather than promised: conversations are encrypted in transit, phone numbers are never shared between members, and incognito browsing lets a member appear only to people they have already expressed interest in.",
     ],
     outcome:
-      "TricityMatch is live at tricitymatch.com and accepting founding members, with the verification pipeline in operation and the companion mobile app nearing launch.",
+      // Figure from the owner, 2026-12-26, published with the client's
+      // consent (client build, not our own): "250+ users" (corrected from 200+
+      // the same day), not all verified,
+      // so "registered", never "verified". Paying members and the size of
+      // the team adding members were also given and are deliberately not
+      // shown -- NEEDS-INPUT 1.4.
+      "TricityMatch is live at tricitymatch.com with more than 250 registered members as of December 2026, the verification pipeline in operation and the companion mobile app nearing launch.",
   },
   {
     slug: "edumapping",
@@ -143,8 +153,12 @@ export const projects: Project[] = [
       "EduMapping puts the whole placement lifecycle into one system, with a portal for each side of the market. Placement cells manage employers, drives and candidate pipelines. Students hold verified profiles and resumes. Recruiters get a dedicated dashboard with real-time stats, filters by institution and geography, eligibility rules such as minimum CGPA, bulk application actions, and a pipeline view that tracks candidates from applied through screening, shortlist, interview and selection.",
       "The platform serves both colleges and schools, with employability workshops and career-guidance programmes running alongside the placement machinery — so institutions use it through the year, not only in hiring season.",
     ],
+    // Figures as published on edumapping.com itself (read from its bundle,
+    // 2026-12-26), attributed to the client rather than stated as ours. Its
+    // own tabs disagree slightly (college tab: 2,000+ placements; headline:
+    // 2,300+) -- NEEDS-INPUT 1.4a. Headline figures used.
     outcome:
-      "EduMapping is live at edumapping.com with a public demo, serving educational institutions with placement management and recruiter access.",
+      "EduMapping is live at edumapping.com with a public demo, serving educational institutions with placement management and recruiter access. By EduMapping's own published figures (December 2026), it reaches more than 12,500 active students across 100+ partner institutions, works with 50+ partner companies, and has made more than 2,300 placements.",
   },
   {
     slug: "tricity-life-insurance",
@@ -175,13 +189,22 @@ export const projects: Project[] = [
       "Globoniks' own handmade-crochet brand: an online shop with ready-to-ship and made-to-order pieces, custom work orders with a quote-and-deposit flow, and order tracking without an account.",
     // Observed 2026-10-02: Next.js with ISR behind nginx; Razorpay and
     // Cloudinary are named in the site's own Content-Security-Policy.
-    // Globoniks' own brand (owner, 2026-10-04). Logo and timeline pending --
+    // Globoniks' own brand (owner, 2026-10-04). Timeline pending --
     // NEEDS-INPUT 1.8. The "want a shop like this" offer page is
     // /build/online-shop/ (src/data/offers.ts).
     stack: ["Next.js", "React", "Nginx", "Razorpay", "Cloudinary"],
     stackVerified: true,
     liveUrl: "https://fuzzballfactory.com",
     ownBrand: true,
+    // The shop's own wordmark (fuzzballfactory.com/brand/logo-wordmark.png,
+    // 2026-12-26), trimmed and recoloured light for the dark theme: brown
+    // lettering -> cream, rose thread kept. No mark: the only square icon
+    // the site serves is a 64px favicon.
+    logo: {
+      src: "/logos/fuzzball-factory.png",
+      alt: "FuzzBall Factory logo",
+      onLight: "/logos/fuzzball-factory-light.png",
+    },
     overview:
       "FuzzBall Factory is Globoniks' own handmade-crochet brand — whale keychains, plushies, bouquets, wearables and home pieces, made by a single maker in India — and the studio built and runs its shop. The site is the whole business: a catalogue split into ready-to-ship and made-to-order pieces, a work-order flow for custom commissions, shipping across India and worldwide, and order tracking by order number.",
     challenge: [
@@ -193,8 +216,10 @@ export const projects: Project[] = [
       "Checkout takes UPI, cards and netbanking through Razorpay, with cash on delivery limited to ready-to-ship pieces. Shipping is a flat rate within India and priced by region worldwide, shown before payment, with gift wrap and a handwritten note as an option. Orders are tracked by order number and phone or email, with no account needed.",
       "The storefront is server-rendered and incrementally regenerated — pages arrive as complete HTML and stay fast while the catalogue changes — and ships with a strict Content-Security-Policy and HSTS.",
     ],
+    // Figure from the owner, 2026-12-26: 200+ orders delivered, including
+    // during two pop-ups. Dated -- NEEDS-INPUT 1.8.
     outcome:
-      "FuzzBall Factory is live at fuzzballfactory.com with the shop, custom work orders, worldwide shipping and order tracking in place.",
+      "FuzzBall Factory is live at fuzzballfactory.com with the shop, custom work orders, worldwide shipping and order tracking in place. As of December 2026 it has delivered more than 200 orders, including those from two pop-up events.",
   },
   {
     slug: "globoniks-schools",
@@ -362,8 +387,10 @@ export function liveLabel(p: { liveUrl?: string; demo?: true }): string | null {
 /** Platforms the studio can put under a customer's own name (the Products section). */
 export const whiteLabelProjects = projects.filter((p) => p.whiteLabel);
 
+/** Plain words, not trade jargon (owner, 2026-12-26): buyers don't all
+ *  know "white-label". The data field keeps the technical name. */
 export function whiteLabelLabel(stage: "offered" | "planned"): string {
-  return stage === "offered" ? "White-label" : "White-label planned";
+  return stage === "offered" ? "Ready to launch" : "Planned";
 }
 
 /** Renders a client as display text, or null when we cannot name one. */

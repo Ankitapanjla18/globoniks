@@ -85,7 +85,7 @@ export default function ServiceDetail({ params }: Props) {
 
           <section data-reveal="" aria-labelledby="receive" className="lg:col-span-7">
             <SectionTitle eyebrow="What you receive" id="receive">
-              Delivered, <span className="ink">not described.</span>
+              What you <span className="ink">walk away with.</span>
             </SectionTitle>
             <ol className="divide-y divide-[hsl(var(--hairline))] border-y rule">
               {service.deliverables.map((item, i) => (
@@ -111,8 +111,8 @@ export default function ServiceDetail({ params }: Props) {
 
         {proof.length > 0 && (
           <section data-reveal="" aria-labelledby="proof" className="mt-24">
-            <SectionTitle eyebrow="Proof" id="proof">
-              Work we can <span className="ink">show you.</span>
+            <SectionTitle eyebrow="Related work" id="proof">
+              Where we&apos;ve <span className="ink">built this.</span>
             </SectionTitle>
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
               {proof.map((project) => {

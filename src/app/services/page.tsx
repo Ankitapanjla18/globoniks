@@ -51,13 +51,12 @@ export default function ServicesPage() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <PageHeader
           eyebrow="Services"
-          title="We sell what we've"
-          accent="already built."
+          title="What we"
+          accent="build."
           lead={
             <>
-              Every service below cites a system we built — most of them live
-              right now for you to open and judge. No capability slides, no
-              hypotheticals.{" "}
+              Five kinds of software we build for businesses, each with work
+              you can open today.{" "}
               <Link href="/how-we-work/" className="text-violet-400 transition-colors hover:text-violet-300">
                 See how a project runs.
               </Link>

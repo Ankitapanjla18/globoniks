@@ -17,7 +17,7 @@ export const INTERESTS = [
   "A SaaS / multi-tenant platform",
   "An operations or compliance system",
   "A mobile app",
-  "A white-label product (Schools, Jewellery)",
+  "One of your platforms, under my brand (Schools, Jewellery)",
   "Maintenance for an existing system",
   "Not sure yet — just exploring",
 ] as const;
@@ -34,7 +34,7 @@ export const ABOUT_TO_INTEREST: Record<string, Interest> = {
   "mobile-apps": "A mobile app",
   maintenance: "Maintenance for an existing system",
   // White-label calls to action (projects page, offered platforms)
-  "white-label": "A white-label product (Schools, Jewellery)",
+  "white-label": "One of your platforms, under my brand (Schools, Jewellery)",
 };
 
 /** `?about=` slug for a path, when the page is about one thing. */

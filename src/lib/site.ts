@@ -74,6 +74,13 @@ export const BUSINESS = {
   incorporatedOnLabel: "19 September 2026",
   registrarOfCompanies: "Registrar of Companies, Chandigarh",
   /**
+   * Registered in Chandigarh, operating from the Mohali office below (owner,
+   * 2026-12-26). The registered office's street address is not supplied
+   * yet -- NEEDS-INPUT 2.0 -- so only the city is stated, and the address
+   * fields below remain the operating office.
+   */
+  registeredOfficeIn: "Chandigarh",
+  /**
    * "globonics" is a common misspelling of the brand. It is declared here as a
    * schema.org alternateName, which is the supported way to associate a
    * misspelling with a business. The previous site instead shipped a hidden
@@ -96,13 +103,12 @@ export const BUSINESS = {
   email: "info@globoniks.com",
 
   foundingYear: 2024,
-  /**
-   * Issued before incorporation. A private limited company is registered
-   * for GST under its own PAN, so this number is expected to change -- see
-   * NEEDS-INPUT.md 2.0. Until then copy attaches it to the brand, never to
-   * `legalName`.
+  /*
+   * No GSTIN (owner, 2026-12-26: "remove gst"). The one published until then
+   * was issued before incorporation, on an individual's PAN. It comes back
+   * only when the company's own registration is issued and the owner asks
+   * -- NEEDS-INPUT 2.0.
    */
-  gstin: "03CZQPA4795R1ZJ",
 } as const;
 
 /**
@@ -246,11 +252,6 @@ export function organizationSchema() {
       about: ISO.scope,
     },
     identifier: [
-      {
-        "@type": "PropertyValue",
-        propertyID: "GSTIN",
-        value: BUSINESS.gstin,
-      },
       {
         "@type": "PropertyValue",
         propertyID: `${ISO.standard} certificate number`,

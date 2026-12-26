@@ -22,11 +22,11 @@ export function ServicesIndex() {
                 id="services-heading"
                 className="font-heading text-4xl leading-[1.02] tracking-tight text-foreground md:text-5xl"
               >
-                Five services, <span className="ink">each with proof.</span>
+                Five things <span className="ink">we build.</span>
               </h2>
               <p className="mt-5 max-w-sm text-base leading-relaxed text-muted-foreground">
-                Every service cites a system we built, most of them live. Open
-                the proof before you read the pitch.
+                Each is something we already build and run for businesses,
+                with work you can open today.
               </p>
               <Link
                 href="/services/"
@@ -61,7 +61,7 @@ export function ServicesIndex() {
                       </span>
                       {proof.length > 0 && (
                         <span className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-                          <span className="text-violet-400">Proof</span>
+                          <span className="text-violet-400">Seen in</span>
                           {proof.map((p, j) => (
                             <span key={p.slug}>
                               {p.title}

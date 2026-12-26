@@ -131,7 +131,6 @@ export default function ContactPage() {
                       verify with {ISO.registrarShort}
                     </a>
                   </p>
-                  <p>GSTIN {BUSINESS.gstin}</p>
                 </div>
               </div>
             </aside>

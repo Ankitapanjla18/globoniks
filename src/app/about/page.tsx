@@ -72,7 +72,7 @@ export default function AboutPage() {
                 <Link href="/projects/" className="text-violet-400 transition-colors hover:text-violet-300">
                   the work page
                 </Link>{" "}
-                links to live products you can open and judge for yourself.
+                links to live products you can open and use.
               </p>
             </div>
           </section>

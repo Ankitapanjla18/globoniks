@@ -92,7 +92,7 @@ export const services: Service[] = [
     ],
     proofSlugs: ["pharma-supply", "edumapping"],
     compliance:
-      "Compliance is treated as a build requirement, not an afterthought: batch tracking, audit trails and regulatory reporting are designed in from the schema up. Globoniks itself is GST-registered (GSTIN 03CZQPA4795R1ZJ).",
+      "Compliance is treated as a build requirement, not an afterthought: batch tracking, audit trails and regulatory reporting are designed in from the schema up.",
   },
   {
     slug: "mobile-apps",

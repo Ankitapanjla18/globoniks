@@ -38,7 +38,7 @@ export function Footer() {
               <span className="font-heading text-[1.65rem] leading-none tracking-tight">Globoniks</span>
             </Link>
             <p className="mt-6 max-w-sm font-heading text-3xl leading-[1.05] tracking-tight text-foreground">
-              Software you can open, <span className="ink">not slides you have to trust.</span>
+              Software built well, <span className="ink">and looked after.</span>
             </p>
             <ul className="mt-8 space-y-1 text-sm text-muted-foreground">
               <li>
@@ -108,8 +108,6 @@ export function Footer() {
                 verify with {ISO.registrarShort}
               </a>
             </span>
-            <span aria-hidden="true" className="text-violet-500">·</span>
-            <span>GSTIN {BUSINESS.gstin}</span>
           </p>
           {/* Privacy Policy and Terms links removed: both routes 404. The
               pages need real legal copy, not boilerplate. See NEEDS-INPUT.md. */}

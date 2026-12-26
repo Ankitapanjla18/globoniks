@@ -81,6 +81,28 @@ Note: the archived site's EduMapping case study does not match the meta
 description on edumapping.com itself. Worth checking that the live site is
 still the one you built.
 
+### 1.4a EduMapping figures (added 2026-12-26)
+
+Owner asked for the numbers EduMapping publishes on its own site. Read
+from edumapping.com's JavaScript bundle (the page is a client-rendered
+app) on 2026-12-26:
+
+- Headline: **12,500+ active students, 100+ partner institutions, 2,300+
+  placements, 50+ partner companies, 500+ training programs.**
+- "Colleges" tab: 7,500+ active students, 2,000+ placements, 50+ partner
+  companies.
+- "Schools" tab: 5,000+ school students, 100+ training programs, 300+
+  internships.
+
+The case-study outcome uses the first four headline figures, attributed
+("By EduMapping's own published figures"). **Check with the client:** the
+students add up (7,500 + 5,000) but placements do not -- 2,300 headline
+vs 2,000 on the colleges tab (2,000 + 300 internships = 2,300, which
+would mean internships are counted as placements). If so, say "2,000+
+placements and 300+ internships" and the case study will follow. The
+pipeline numbers on their recruiter page (248 applied, 96 shortlisted...)
+are an illustration, not data, and are not used.
+
 ### 1.4 Homekrafted and TricityMatch — now on the site
 
 Supplied 2026-08-23, added to the portfolio the same day. Confirmed: these are
@@ -98,11 +120,27 @@ This is currently the strongest provable project in the portfolio. Still need:
 - Whether the client can be **named**
 - Whether the public vendor names may be cited as proof
 - Real timeline and team size
-- Any outcome that can be measured (orders, vendors onboarded, GMV) — with a source
+- ~~Any outcome that can be measured~~ RESOLVED 2026-12-26 (owner): **110
+  Homekrafters (vendors) joined, 5,000+ orders served.** Client consent
+  to publish given. In the case-study
+  outcome, dated December 2026. Refresh every few months.
 - A quote from the client, if obtainable
 
 **tricitymatch.com** — matrimonial platform for Chandigarh, Mohali and
-Panchkula. "Photo-verified, human-reviewed profiles." Client-rendered React
+Panchkula.
+
+**Update 2026-12-26 (owner): a client build, numbers published with the
+client's consent.** (Briefly marked as our own brand the same day on a
+misreading; corrected.) Numbers supplied: **250+ users** (corrected from 200+ the same day; not all
+verified), **3 paying members**, **20+ team members adding users**. Only
+the first is on the site, in the case-study outcome as "more than 250
+registered members as of December 2026" -- "registered", because
+not every profile is verified. Paying members stay off until the number
+tells a story (25+, or a conversion rate); the team adding users is an
+internal figure, not traction. Refresh the profile count every few months
+so the date stays recent.
+
+Original notes: "Photo-verified, human-reviewed profiles." Client-rendered React
 SPA behind Cloudflare. Has a full OG tag set and its own og-card.png.
 
 **Before featuring this one more prominently, read the caveat.** The server
@@ -198,9 +236,12 @@ src/data/offers.ts. Need:
 - **The footer link on fuzzballfactory.com** -- paste-ready in
   CREDITS-KIT.md under "Want one like this?". Until it is on the shop,
   the offer page only gets traffic from globoniks.com itself.
-- **Logo** -- the site exposes only a 64px favicon, so the card has no mark.
-- Any outcome with a source (orders, work orders completed) -- the offer
-  page would carry it well.
+- ~~**Logo**~~ RESOLVED 2026-12-26 -- the shop's wordmark, recoloured light
+  for the dark theme, is on the card and case study. A vector (SVG) or
+  larger original would render sharper; send one if it exists.
+- ~~Any outcome with a source~~ RESOLVED 2026-12-26 (owner): **200+ orders
+  delivered, including during two pop-ups.** On the case study and the
+  offer page intro, dated December 2026. Refresh every few months.
 - **Confirm the requirements list** on the offer page, especially the
   Razorpay line ("PAN, a bank account and a business address; GST
   optional below the threshold") -- correct it if your onboarding
@@ -239,9 +280,16 @@ in `BUSINESS` in `src/lib/site.ts`. Need:
   name, CIN and registered office on its business letters and website; it
   goes in the footer and the schema. Its state code (PB or CH) also
   confirms which state the registered office is in.
-- **Registered office address**, if it differs from the Sector 68 office.
-  If it is in Chandigarh, the company's new GSTIN will start 04, not 03.
-- **GSTIN -- check this one.** The published GSTIN (03CZQPA4795R1ZJ) was
+- **Registered office address -- needed.** Owner, 2026-12-26: registered
+  in Chandigarh, operating from the Mohali (Sector 68) office. The site now
+  says "registered office in Chandigarh" (How-we-work) and keeps Mohali as
+  the operating office. The law expects the registered office's full
+  address on the website alongside the name and CIN, so send it with the
+  CIN and it goes in the footer and schema. Any new GSTIN would start 04.
+- **GSTIN -- REMOVED from the site 2026-12-26 (owner: "remove gst").**
+  Footer, contact, How-we-work (row, FAQ, the "GST-registered" bullet and
+  the "invoiced without Indian GST" line) and the schema identifier. The
+  background, kept for reference: the published GSTIN (03CZQPA4795R1ZJ) was
   issued before incorporation and is built on an individual's PAN (fourth
   PAN character "P"). The company gets its own PAN and its own GST
   registration. The number is still shown on contact, How-we-work and in
@@ -401,7 +449,8 @@ that are wrong; each lives in one place in src/app/how-we-work/page.tsx
 - **Invoicing in INR, USD, GBP or EUR by international bank transfer,
   milestone billing.** If you only invoice in INR, or use Wise/Payoneer/
   PayPal, say so.
-- **"Exports of services are invoiced without Indian GST."** True only
+- **"Exports of services are invoiced without Indian GST."** REMOVED
+  from the site 2026-12-26 with the GSTIN. Before restoring it: true only
   if the company files a **Letter of Undertaking (LUT)** on the GST
   portal each financial year; without one, IGST is charged and refunded
   later. File the LUT under the company's own GSTIN (see 2.0 -- the

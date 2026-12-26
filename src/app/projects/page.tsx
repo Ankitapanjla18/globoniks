@@ -26,7 +26,7 @@ export const metadata: Metadata = pageMetadata(PAGE);
  * a grid of logo-less product cards read thin on its own.
  *
  * A planned product (pharma) stays in the client strip, where its case
- * study belongs; its "White-label planned" pill and callout carry the
+ * study belongs; its "Planned" pill and callout carry the
  * intent, and the products strip points at it. No row appears twice.
  */
 export default function ProjectsIndex() {
@@ -62,7 +62,7 @@ export default function ProjectsIndex() {
           </h1>
           <p className="text-xl leading-relaxed text-muted-foreground">
             Systems we built for clients and a brand of our own — most of
-            them live for you to open and judge — plus platforms offered
+            them live for you to open — plus platforms offered
             under your name.
           </p>
         </div>
