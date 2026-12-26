@@ -129,11 +129,12 @@ export const projects: Project[] = [
     ],
     outcome:
       // Figure from the owner, 2026-12-26, published with the client's
-      // consent (client build, not our own): "200+ profiles", not all verified,
+      // consent (client build, not our own): "250+ users" (corrected from 200+
+      // the same day), not all verified,
       // so "registered", never "verified". Paying members and the size of
       // the team adding members were also given and are deliberately not
       // shown -- NEEDS-INPUT 1.4.
-      "TricityMatch is live at tricitymatch.com with more than 200 registered member profiles as of December 2026, the verification pipeline in operation and the companion mobile app nearing launch.",
+      "TricityMatch is live at tricitymatch.com with more than 250 registered members as of December 2026, the verification pipeline in operation and the companion mobile app nearing launch.",
   },
   {
     slug: "edumapping",

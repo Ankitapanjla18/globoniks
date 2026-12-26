@@ -131,10 +131,10 @@ Panchkula.
 
 **Update 2026-12-26 (owner): a client build, numbers published with the
 client's consent.** (Briefly marked as our own brand the same day on a
-misreading; corrected.) Numbers supplied: **200+ profiles** (not all
+misreading; corrected.) Numbers supplied: **250+ users** (corrected from 200+ the same day; not all
 verified), **3 paying members**, **20+ team members adding users**. Only
-the first is on the site, in the case-study outcome as "more than 200
-registered member profiles as of December 2026" -- "registered", because
+the first is on the site, in the case-study outcome as "more than 250
+registered members as of December 2026" -- "registered", because
 not every profile is verified. Paying members stay off until the number
 tells a story (25+, or a conversion rate); the team adding users is an
 internal figure, not traction. Refresh the profile count every few months
