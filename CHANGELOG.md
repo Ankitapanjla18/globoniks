@@ -1228,3 +1228,60 @@ visitor came with, and every index page ends in a next step.
   access. Clear terms."; footer "Software built well, and looked after.";
   "open and judge" -> "open"; "No proposal theatre" removed. Retired lines
   and the tone note recorded in CLAUDE-PROJECT-CONTEXT.md section 3.
+
+## FuzzBall Factory logo (2026-12-26)
+
+- Added the shop's own wordmark (from fuzzballfactory.com) as
+  public/logos/fuzzball-factory.png, trimmed and recoloured for the dark
+  theme (brown lettering to cream, rose thread kept). Shows on the work
+  card, the featured strip and the case-study sidebar, and as the
+  CreativeWork image. Closes the logo item in NEEDS-INPUT 1.8.
+
+## Brand carousel, GST removed, registered office (2026-12-26)
+
+- **Brand carousel** under the hero ("Running on software we built"): an
+  endless, slow strip of the five live brands -- Homekrafted, TricityMatch,
+  EduMapping, Tricity Life Insurance, FuzzBall Factory -- each linking to
+  its case study. Demos left out. Logos on small white chips (several were
+  drawn for light backgrounds); FuzzBall gets its original brown wordmark
+  there (`logo.onLight`). CSS only; pauses on hover and focus; with reduced
+  motion it stops and shows one centred row. Component BrandMarquee.tsx.
+- **GSTIN removed** (owner): footer, contact "Registered" box, How-we-work
+  record row, FAQ and contracts list, services copy, and the Organization
+  schema identifier. `BUSINESS.gstin` deleted. Offer-page lines about the
+  customer's own GST (Razorpay requirements, GST invoices as a shop
+  feature) are about their business, not ours, and stay.
+- **Registered office in Chandigarh** (owner): How-we-work now reads
+  "registered office in Chandigarh" on the legal-entity row and in the
+  registration FAQ; the Mohali address is labelled the operating office.
+  Street address of the registered office pending -- NEEDS-INPUT 2.0.
+- **"White-label" replaced with plain words** (owner): pills read "Ready to
+  launch" / "Planned"; the case-study callout "Ready to run under your
+  brand, for schools."; buttons "Launch it under your brand"; How-we-work
+  engagement "Your brand, our platform"; contact option "One of your
+  platforms, under my brand (Schools, Jewellery)". Code names and the
+  `?about=white-label` link slug unchanged, so existing links still work.
+  llms.txt keeps the term: it is read by AI systems, for whom it is the
+  searchable name.
+
+## TricityMatch and Homekrafted: first traction numbers (2026-12-26)
+
+- Both are client builds; the owner has the clients' consent to publish
+  the figures. (TricityMatch was briefly marked as our own brand on a
+  misreading the same day; reverted before release.)
+- TricityMatch case-study outcome now carries "more than 200 registered member profiles
+  as of December 2026". "Registered", not "verified": not every profile
+  has passed verification, and the overview was reworded so it no longer
+  implies every profile is checked before it appears.
+- Paying members (3) and the team adding members (20+) left off on
+  purpose -- NEEDS-INPUT 1.4.
+- **Homekrafted numbers** (owner): the case-study outcome now says 110
+  home kitchens and makers have joined as vendors and more than 5,000
+  orders have been served, as of December 2026.
+- **FuzzBall Factory number** (owner): more than 200 orders delivered as
+  of December 2026, including those from two pop-up events -- on the case
+  study, and the delivered count in the /build/online-shop/ intro.
+- **EduMapping numbers**, from edumapping.com's own published figures
+  (owner asked): 12,500+ active students, 100+ partner institutions, 50+
+  partner companies, 2,300+ placements -- attributed to EduMapping in the
+  case-study outcome. Placement count to confirm (NEEDS-INPUT 1.4a).

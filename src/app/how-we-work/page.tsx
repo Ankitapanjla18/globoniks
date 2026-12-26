@@ -32,7 +32,7 @@ const MODELS = [
   { name: "Fixed scope", body: "A defined build with milestones and a fixed price, quoted after discovery. Changes are priced, not absorbed silently." },
   { name: "Monthly retainer", body: "A set number of engineering days per month for products that keep evolving. Priorities re-set every month." },
   { name: "Maintenance plan", body: "Ongoing care for a live system — updates, monitoring, performance — with an agreed response window." },
-  { name: "White-label instance", body: "Your own instance of a platform we already built and run, under your name. See our products." },
+  { name: "Your brand, our platform", body: "Your own instance of a platform we already built and run, under your name. See our products." },
 ];
 
 /** Working across borders: the practical answers, grouped. */
@@ -52,7 +52,6 @@ const ABROAD = [
       `You contract with ${BUSINESS.legalName}, a company incorporated in India, under a written agreement that fixes scope, price, milestones and ownership before work starts.`,
       "Invoices in INR, USD, GBP or EUR, paid by international bank transfer; milestone billing, with nothing due until you accept a quote.",
       "The discovery sprint is always fixed-price, quoted after the first conversation. Larger builds are quoted after it.",
-      "We are GST-registered; exports of services are invoiced accordingly, so overseas clients are not charged Indian GST.",
     ],
   },
   {
@@ -131,11 +130,11 @@ const FAQ = [
   },
   {
     q: "How do you invoice overseas clients?",
-    a: `Invoices are issued by ${BUSINESS.legalName} in INR, USD, GBP or EUR and paid by international bank transfer, per milestone. Exports of services are invoiced without Indian GST.`,
+    a: `Invoices are issued by ${BUSINESS.legalName} in INR, USD, GBP or EUR and paid by international bank transfer, per milestone.`,
   },
   {
     q: "Who owns the code?",
-    a: "For custom builds, ownership of the deliverables is written into the agreement before work starts — normally the code is yours on final payment. For white-label products, you get your own instance and your data; the platform itself stays ours.",
+    a: "For custom builds, ownership of the deliverables is written into the agreement before work starts — normally the code is yours on final payment. For our platforms run under your brand, you get your own instance and your data; the platform itself stays ours.",
   },
   {
     q: "Will you sign an NDA?",
@@ -147,7 +146,7 @@ const FAQ = [
   },
   {
     q: "Are you certified or formally registered?",
-    a: `Yes. Globoniks is incorporated in India as ${BUSINESS.legalName}, registered with the ${BUSINESS.registrarOfCompanies} on ${BUSINESS.incorporatedOnLabel}. Globoniks holds ${ISO.standard} ${ISO.system} certification from ${ISO.registrar}, certificate ${ISO.certNumber}, issued ${ISO.certifiedOnLabel} and valid to ${ISO.expiresOnLabel}; its validity can be checked with the registrar directly. The certified scope covers software and applications development, web development, digital marketing, and content and brand work. Globoniks is also GST-registered, GSTIN ${BUSINESS.gstin}.`,
+    a: `Yes. Globoniks is incorporated in India as ${BUSINESS.legalName}, registered with the ${BUSINESS.registrarOfCompanies} on ${BUSINESS.incorporatedOnLabel}, with its registered office in ${BUSINESS.registeredOfficeIn}; the studio works from ${BUSINESS.locality}. Globoniks holds ${ISO.standard} ${ISO.system} certification from ${ISO.registrar}, certificate ${ISO.certNumber}, issued ${ISO.certifiedOnLabel} and valid to ${ISO.expiresOnLabel}; its validity can be checked with the registrar directly. The certified scope covers software and applications development, web development, digital marketing, and content and brand work.`,
   },
   {
     q: "Can we visit?",
@@ -366,10 +365,9 @@ export default function HowWeWorkPage() {
                 <p className="eyebrow mb-5 !text-foreground">On the record</p>
                 <dl className="divide-y divide-[hsl(var(--hairline))] text-sm">
                   {[
-                    { k: "Legal entity", v: `${BUSINESS.legalName}, incorporated in India on ${BUSINESS.incorporatedOnLabel} (${BUSINESS.registrarOfCompanies})` },
-                    { k: "Office", v: `${BUSINESS.streetAddress}, ${BUSINESS.localityOfficial} (${BUSINESS.locality}), ${BUSINESS.region} ${BUSINESS.postalCode}, India` },
+                    { k: "Legal entity", v: `${BUSINESS.legalName}, incorporated in India on ${BUSINESS.incorporatedOnLabel} (${BUSINESS.registrarOfCompanies}); registered office in ${BUSINESS.registeredOfficeIn}` },
+                    { k: "Operating office", v: `${BUSINESS.streetAddress}, ${BUSINESS.localityOfficial} (${BUSINESS.locality}), ${BUSINESS.region} ${BUSINESS.postalCode}, India` },
                     { k: ISO.standard, v: `${ISO.system}, certificate ${ISO.certNumber}, ${ISO.registrar}, valid to ${ISO.expiresOnLabel}` },
-                    { k: "GSTIN", v: BUSINESS.gstin },
                     { k: "Hours", v: "10:00 – 19:00 IST, Monday to Friday" },
                   ].map((row) => (
                     <div key={row.k} className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-3 sm:gap-6">

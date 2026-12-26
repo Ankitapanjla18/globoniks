@@ -108,8 +108,6 @@ export function Footer() {
                 verify with {ISO.registrarShort}
               </a>
             </span>
-            <span aria-hidden="true" className="text-violet-500">·</span>
-            <span>GSTIN {BUSINESS.gstin}</span>
           </p>
           {/* Privacy Policy and Terms links removed: both routes 404. The
               pages need real legal copy, not boilerplate. See NEEDS-INPUT.md. */}

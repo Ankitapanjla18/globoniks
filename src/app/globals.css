@@ -344,3 +344,49 @@ html[data-nav="client"] .reveal > * {
     transform: none;
   }
 }
+
+/*
+ * Brand carousel (BrandMarquee.tsx). The track holds two identical halves
+ * and slides by exactly half its width, so the loop is seamless. Edges fade
+ * into the background. Hover or keyboard focus pauses; reduced motion stops
+ * it and shows one centred, wrapping row.
+ */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 48s linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .marquee-track {
+    animation: none;
+    width: auto;
+    justify-content: center;
+  }
+  .marquee-track ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 1.25rem;
+  }
+  .marquee-dup,
+  .marquee-track li[aria-hidden="true"] {
+    display: none;
+  }
+}

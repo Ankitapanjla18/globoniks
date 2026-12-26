@@ -60,7 +60,7 @@ export const offers: Offer[] = [
       "Anyone outgrowing a marketplace listing",
     ],
     intro:
-      "FuzzBall Factory is our own brand, and we built its shop the way we would build yours: a complete storefront for a one-person business, with the parts marketplaces and page builders get wrong for handmade work — lead times, custom orders, honest shipping. Everything below is live on fuzzballfactory.com; open it and click around before you read on.",
+      "FuzzBall Factory is our own brand, and we built its shop the way we would build yours: a complete storefront for a one-person business, with the parts marketplaces and page builders get wrong for handmade work — lead times, custom orders, honest shipping. Everything below is live on fuzzballfactory.com, which has delivered more than 200 orders as of December 2026; open it and click around before you read on.",
     features: [
       {
         title: "The shop",

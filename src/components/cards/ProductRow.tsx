@@ -112,7 +112,7 @@ export function ProductRow({ project }: { project: Project }) {
           href={wl.stage === "offered" ? contactHref("white-label") : "/contact/"}
           className="inline-flex items-center text-muted-foreground transition-colors hover:text-foreground"
         >
-          {wl.stage === "offered" ? "Ask about white-label" : "Register interest"}
+          {wl.stage === "offered" ? "Launch it under your brand" : "Register interest"}
         </Link>
       </div>
     </article>
